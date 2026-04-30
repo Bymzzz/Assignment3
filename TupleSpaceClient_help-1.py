@@ -85,8 +85,14 @@ def main():
             # - Send:    sock.sendall(message.encode())
             # - Receive: first read 3 bytes to get the response size (like the server does).
             #            Then read the remaining (size - 3) bytes to get the response body.
-
-
+            s.sendall(message.encode())
+            len_bytes= s.recv(3)
+            if not len_bytes:
+                print(f"Error")
+                return
+            changed_size = int(len_bytes.decode())
+            response_body = s.recv(changed_size - 3)
+            response_buffer = len_bytes + response_body
             response = response_buffer.decode().strip()
             print(f"{line}: {response}")
 
@@ -96,7 +102,7 @@ def main():
     finally:
         # TASK 4: Close the socket when done (already called for you — explain why
         # finally: is the right place to do this even if an error occurs above).
-        sock.close()
+        s.close()
 
 if __name__ == "__main__":
     main()
