@@ -63,6 +63,22 @@ def main():
                 total_length = 6 + len(key)
                 message = f"{total_length:03d} {body} "
 
+            elif cmd == "PUT":
+                if len(parts) < 3:
+                    print(f"Invalid format")
+                    continue
+                key = parts[1]
+                value = parts[2]
+                if len(key + "" + value) >970:
+                    print(f"Invalid format")
+                    continue
+                body = f"P {key} {value}"
+                total_length = 7 + len(key) + len(value)
+                message = f"{total_length:03d} {body} "
+            else:
+                print(f"Unknown command")
+                continue
+
 
 
             # TASK 3: Send the message to the server, then receive the response.
