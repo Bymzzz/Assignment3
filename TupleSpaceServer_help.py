@@ -124,6 +124,7 @@ def handle_request(message):
             if key in tuple_space:
                 return f"OK {key},{tuple_space[key]}"
             else:
+                increment_stat("error_count")
                 return f"ERR {key} does not exist"
 
 
@@ -132,6 +133,13 @@ def handle_request(message):
             # Return "OK (<key>, <value>) removed" or "ERR <key> does not exist".
             # Hint: dict.pop(key, None) removes and returns the value, or None if missing.
             increment_stat("get_count")
+            tul = tuple_space.pop(key, None)
+            if tul is not None:
+                return f"OK {key},{tul}"
+            else:
+                increment_stat("error_count")
+                return f"ERR {key} does not exist"
+
 
 
         elif op == "P":
