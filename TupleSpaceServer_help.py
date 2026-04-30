@@ -159,7 +159,7 @@ def handle_request(message):
                 return "ERR Entry too long"
             if key in tuple_space:
                 increment_stat("error_count")
-                return f"ERR {key} already exists}"
+                return f"ERR {key} already exists"
             tuple_space[key] = value
             return f"OK {key},{value}"
 
