@@ -2,6 +2,9 @@ import socket
 import sys
 import os
 
+from TupleSpaceServer_help import total_operations
+
+
 def main():
     if len(sys.argv) != 4:
         print("Usage: python tuple_space_client.py <server-hostname> <server-port> <input-file>")
@@ -42,6 +45,15 @@ def main():
             # X is "R" for READ and "G" for GET.
             # Hint: for READ/GET, size = 6 + len(key). For PUT, size = 7 + len(key) + len(value).
             # Reject lines with invalid format or key+" "+value > 970 chars.
+            if cmd == "READ":
+                if len(parts) < 2:
+                    print(f"Invalid format")
+                    continue
+                key = parts[1]
+                body = f"R{key}"
+                total_length = 6 + len(key)
+                message = f"{total_length:03d} {body} "
+
 
 
             # TASK 3: Send the message to the server, then receive the response.
