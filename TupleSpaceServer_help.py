@@ -75,6 +75,13 @@ def handle_client(client_socket):
             # TASK 1: Read the first 3 bytes to get the message size, then read
             # the remaining (size - 3) bytes and decode to a string.
             # Hint: use receive_n(). If nothing arrives, client disconnected — break.
+            length = receive_n(client_socket, 3)
+            if not length:
+                break
+            message = int(length.decode())
+            message_body = receive_n(client_socket, message - 3)
+            message_buffer = message_body.decode().strip()
+
 
 
             # Handle the request
