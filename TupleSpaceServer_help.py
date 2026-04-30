@@ -89,9 +89,9 @@ def handle_client(client_socket):
 
             # TASK 2: Build the response string with its size prepended (3 digits + space),
             # then send it. Hint: total size = len(response) + 4. Use sendall().
-            total_size = len(response) + 4
-            reponse_length = f"{total_size:03d}{response}"
-
+            total_size = 3 + 1 + len(response)
+            response_length = f"{total_size:03d} {response}"
+            client_socket.sendall(response_length.encode())
     except (socket.error, ValueError):
         pass
     finally:
