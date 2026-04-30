@@ -54,6 +54,15 @@ def main():
                 total_length = 6 + len(key)
                 message = f"{total_length:03d} {body} "
 
+            elif cmd == "GET":
+                if len(parts) < 2:
+                    print(f"Invalid format")
+                    continue
+                key = parts[1]
+                body = f"R{key}"
+                total_length = 6 + len(key)
+                message = f"{total_length:03d} {body} "
+
 
 
             # TASK 3: Send the message to the server, then receive the response.
