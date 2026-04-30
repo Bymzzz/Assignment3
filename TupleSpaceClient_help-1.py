@@ -102,6 +102,8 @@ def main():
     finally:
         # TASK 4: Close the socket when done (already called for you — explain why
         # finally: is the right place to do this even if an error occurs above).
+        #finally ensures that  no matter whether an error occurs or the code runs successfully
+        #the socket is closed to release resources.
         s.close()
 
 if __name__ == "__main__":
